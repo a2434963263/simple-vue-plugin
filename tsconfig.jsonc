@@ -1,0 +1,41 @@
+{
+  // TypeScript 编译配置
+  "compilerOptions": {
+    // 目标 JavaScript 版本：ES2020
+    "target": "ES2020",
+    // 模块系统：ESNext（支持最新 ES 模块特性）
+    "module": "ESNext",
+    // 模块解析策略：bundler（与 Vite/Rollup 等打包工具兼容）
+    "moduleResolution": "bundler",
+    // 引入的内置库类型：ES2020 和 DOM
+    "lib": ["ES2020", "DOM"],
+    // 启用严格模式（严格类型检查）
+    "strict": true,
+    // JSX 处理方式：preserve（保留 JSX 语法，由 Babel/Vite 处理）
+    "jsx": "preserve",
+    // 允许导入 JSON 文件作为模块
+    "resolveJsonModule": true,
+    // 确保每个文件可以独立编译（与 Vite 兼容）
+    "isolatedModules": true,
+    // 允许 CommonJS 和 ES Module 互操作
+    "esModuleInterop": true,
+    // 跳过对声明文件的类型检查（提升编译速度）
+    "skipLibCheck": true,
+    // 生成类型声明文件（.d.ts）
+    "declaration": true,
+    // 声明文件输出目录
+    "declarationDir": "./dist",
+    // 源代码根目录（用于生成正确的目录结构）
+    "rootDir": "./src",
+    // 包含的类型定义：node（Node.js 类型）
+    "types": ["node"],
+    // 路径别名配置：@/* 映射到 ./src/*
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  // 包含的文件模式
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"],
+  // 排除的文件模式
+  "exclude": ["node_modules", "dist"]
+}

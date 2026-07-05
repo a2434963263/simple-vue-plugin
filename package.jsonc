@@ -1,0 +1,65 @@
+{
+  // 包名（npm 发布时的名称）
+  "name": "simple-vue-plugin",
+  // 版本号（遵循语义化版本规范）
+  "version": "1.0.0",
+  // 包描述
+  "description": "A simple Vue 3 plugin with utils and directives",
+  // 模块类型：ES Module
+  "type": "module",
+  // CommonJS 入口（require 方式引入）
+  "main": "./dist/simple-vue-plugin.cjs.js",
+  // ES Module 入口（import 方式引入）
+  "module": "./dist/simple-vue-plugin.es.js",
+  // TypeScript 类型声明文件路径
+  "types": "./dist/index.d.ts",
+  // 条件导出配置（现代 npm 包推荐）
+  "exports": {
+    ".": {
+      "import": "./dist/simple-vue-plugin.es.js",
+      "require": "./dist/simple-vue-plugin.cjs.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  // npm 发布时包含的文件/目录
+  "files": [
+    "dist"
+  ],
+  // 脚本命令
+  "scripts": {
+    // 构建命令：先执行 vite build，再生成类型声明
+    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly",
+    // 单独生成类型声明
+    "build:types": "vue-tsc --declaration --emitDeclarationOnly",
+    // 开发模式（本地调试）
+    "dev": "vite",
+    // 预览构建产物
+    "preview": "vite preview",
+    // TypeScript 类型检查
+    "tsc": "tsc --ignoreConfig ./src/index.ts"
+  },
+  // 关键词（用于 npm 搜索）
+  "keywords": [
+    "vue",
+    "plugin",
+    "directives",
+    "utils"
+  ],
+  // 作者信息
+  "author": "joel zhang",
+  // 许可证
+  "license": "ISC",
+  // 对等依赖（要求使用者项目中必须安装）
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  // 开发依赖（仅开发时使用）
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.3",
+    "vue": "^3.5.39",
+    "vue-tsc": "^3.3.6"
+  }
+}
